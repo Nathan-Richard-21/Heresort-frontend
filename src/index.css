@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream-50 text-forest-900 font-sans antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-forest-700 px-6 py-3 text-sm font-medium text-cream-50 shadow-sm transition hover:bg-forest-800 active:scale-[0.98];
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-forest-700 px-6 py-3 text-sm font-medium text-forest-700 transition hover:bg-forest-700 hover:text-cream-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2 text-sm font-medium text-forest-800 transition hover:bg-forest-100;
+  }
+  .container-x {
+    @apply mx-auto max-w-7xl px-6 lg:px-10;
+  }
+  .input {
+    @apply w-full rounded-lg border border-forest-200 bg-white px-4 py-3 text-sm text-forest-900 placeholder-forest-400 outline-none transition focus:border-forest-600 focus:ring-2 focus:ring-forest-200;
+  }
+  .card {
+    @apply rounded-2xl bg-white shadow-sm ring-1 ring-forest-100;
+  }
+  .pill {
+    @apply inline-flex items-center rounded-full bg-forest-100 px-3 py-1 text-xs font-medium uppercase tracking-wider text-forest-800;
+  }
+}
+
+/* fancy serif italic accent used in hero/about headlines */
+.italic-accent {
+  font-style: italic;
+  color: #a8623b;
+}
