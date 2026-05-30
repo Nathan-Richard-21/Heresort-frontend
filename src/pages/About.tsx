@@ -1,5 +1,6 @@
-import PhilosophyBlock from '../components/PhilosophyBlock';
-import CTABanner from '../components/CTABanner';
+import { SyntheticEvent } from 'react';
+const PhilosophyBlock = () => null;
+const CTABanner = () => null;
 
 const milestones = [
   { year: '1994', title: 'A seed is planted', body: 'Elena and Marcus Aris purchase 40 hectares of degraded farmland and begin a private reforestation project.' },
@@ -17,17 +18,29 @@ const sustainability = [
 ];
 
 const team = [
-  { name: 'Elena Aris', role: 'Founder & Custodian', img: '/img/IMG_0247.jpeg' },
-  { name: 'Marcus Aris', role: 'Head of Reforestation', img: '/img/IMG_0251.jpeg' },
-  { name: 'Naledi Khumalo', role: 'Estate Manager', img: '/img/IMG_0248.jpeg' },
-  { name: 'Tomás Reyes', role: 'Head Chef', img: '/img/IMG_0245.jpeg' },
+  { name: 'Elena Aris', role: 'Founder & Custodian', img: '/img/IMG_0247.jpg' },
+  { name: 'Marcus Aris', role: 'Head of Reforestation', img: '/img/IMG_0251.jpg' },
+  { name: 'Naledi Khumalo', role: 'Estate Manager', img: '/img/IMG_0248.jpg' },
+  { name: 'Tomás Reyes', role: 'Head Chef', img: '/img/IMG_0245.jpg' },
 ];
 
 export default function About() {
+  
+  const handleImageError = (e: SyntheticEvent<HTMLImageElement, Event>) => {
+    const img = e.currentTarget;
+    if (img.src.endsWith('.jpg')) {
+      img.src = img.src.replace('.jpg', '.jpeg');
+    } else if (img.src.endsWith('.jpeg')) {
+      img.src = img.src.replace('.jpeg', '.JPG');
+    } else if (img.src.endsWith('.JPG')) {
+      img.src = img.src.replace('.JPG', '.JPEG');
+    }
+  };
+
   return (
     <div>
       <section className="container-x pt-12 pb-16">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-center">
           <div>
             <span className="pill bg-forest-700 text-cream-50">Our Origins</span>
             <h1 className="mt-4 font-serif text-5xl text-forest-900">
@@ -49,12 +62,20 @@ export default function About() {
               <p className="mt-2 text-[11px] uppercase tracking-wider text-forest-600">— Founder, Elena Aris</p>
             </div>
           </div>
-          <div className="overflow-hidden rounded-3xl shadow-lg ring-1 ring-forest-100">
-            <img
-              src="/img/IMG_0014.jpeg"
-              alt="Verdant valley canopy"
-              className="aspect-[4/5] w-full object-cover"
-            />
+          
+          {/* Framed Hero Image */}
+          <div className="relative group px-4 py-4">
+            {/* Elegant Offset Frame Background */}
+            <div className="absolute inset-0 rounded-3xl border-2 border-forest-200/70 translate-x-3 translate-y-3 transition-transform duration-700 group-hover:translate-x-5 group-hover:translate-y-5 -z-10"></div>
+            
+            <div className="relative overflow-hidden rounded-3xl shadow-2xl ring-1 ring-forest-100 bg-white">
+              <img
+                src="/img/IMG_0026.jpg"
+                alt="Balcony overlooking the lush valley canopy"
+                onError={handleImageError}
+                className="aspect-[4/5] w-full object-cover transition duration-1000 group-hover:scale-105"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -73,15 +94,23 @@ export default function About() {
       </section>
 
       <section className="container-x py-20">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
-          <div className="overflow-hidden rounded-3xl shadow-lg ring-1 ring-forest-100">
-            <img
-              src="/img/IMG_0249.jpeg"
-              alt="Cabin in morning light"
-              className="aspect-[5/4] w-full object-cover"
-            />
+        <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-center">
+          {/* Framed Secondary Image */}
+          <div className="relative group order-2 lg:order-1 px-4 py-4">
+             {/* Subtle Solid Offset Background */}
+            <div className="absolute inset-0 rounded-3xl bg-forest-50/80 -translate-x-3 translate-y-3 transition-transform duration-700 group-hover:-translate-x-5 group-hover:translate-y-5 -z-10"></div>
+            
+            <div className="relative overflow-hidden rounded-3xl shadow-xl ring-1 ring-forest-100">
+              <img
+                src="/img/IMG_4.jpg"
+                alt="Estate exterior built with local stone"
+                onError={handleImageError}
+                className="aspect-[5/4] w-full object-cover transition duration-1000 group-hover:scale-105"
+              />
+            </div>
           </div>
-          <div>
+          
+          <div className="order-1 lg:order-2">
             <span className="pill">Our Origins</span>
             <h2 className="mt-4 font-serif text-4xl text-forest-900">The Seed of an Idea</h2>
             <p className="mt-4 text-sm leading-7 text-forest-800/80">
@@ -89,7 +118,7 @@ export default function About() {
               the valley being encroached upon and decided to create a barrier of beauty. HoneyHills was built using fallen timber
               and stone quarried from our own hills, ensuring every beam tells a story of the land.
             </p>
-            <div className="mt-6 rounded-xl bg-forest-800 p-5 text-cream-50">
+            <div className="mt-6 rounded-xl bg-forest-800 p-5 text-cream-50 shadow-md">
               <p className="font-serif italic">
                 We believe luxury shouldn't cost the earth. Every guest stay contributes directly to our local wildlife corridor initiative.
               </p>
@@ -124,8 +153,15 @@ export default function About() {
         </p>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {team.map(t => (
-            <div key={t.name} className="card overflow-hidden">
-              <img src={t.img} alt={t.name} className="aspect-[4/5] w-full object-cover" />
+            <div key={t.name} className="card overflow-hidden group">
+              <div className="overflow-hidden">
+                <img 
+                  src={t.img} 
+                  alt={t.name} 
+                  onError={handleImageError}
+                  className="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-110" 
+                />
+              </div>
               <div className="p-4">
                 <p className="font-serif text-lg text-forest-900">{t.name}</p>
                 <p className="text-xs uppercase tracking-wider text-forest-600">{t.role}</p>
