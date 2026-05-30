@@ -17,10 +17,10 @@ const accolades = [
 ];
 
 const includedFeatures = [
-  { label: 'Locally-sourced breakfast', icon: 'M12 2C6 8 6 14 12 22 18 14 18 8 12 2z' },
-  { label: 'Daily forest guidance', icon: 'M3 21l6-6 4 4 8-8v6h-2v-2.5l-6 6-4-4-4 4z' },
-  { label: 'Sunset wine ritual', icon: 'M12 3a9 9 0 100 18 9 9 0 000-18zm0 4v5l3 3' },
-  { label: 'Welcome herb basket', icon: 'M12 2L4 22h16L12 2z' },
+  { label: 'Locally-sourced breakfast', icon: 'M8 2v2H5a2 2 0 00-2 2v4a4 4 0 004 4v8h2V2H8zm8 0v12a4 4 0 01-4 4v4h2v-4a4 4 0 004-4V2h-2z' },
+  { label: 'Free Secure Parking', icon: 'M6 4h7a4 4 0 010 8H8v8H6V4zm2 2v4h5a2 2 0 100-4H8z' },
+  { label: 'Laundry Service', icon: 'M4 3h16v18H4V3zm2 2v2h12V5H6zm6 4a4 4 0 100 8 4 4 0 000-8z' },
+  { label: 'Swimming Pool', icon: 'M2 16c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1v2c-2 0-2 1-4 1s-2-1-4-1-2 1-4 1-2-1-4-1-2 1-4 1v-2z' },
 ];
 
 export default function Home() {
@@ -55,7 +55,7 @@ export default function Home() {
             <span className="pill bg-forest-700 text-cream-50">Featured Stays</span>
             <h2 className="mt-3 font-serif text-4xl text-forest-900">Our most-loved retreats</h2>
             <p className="mt-3 max-w-md text-sm text-forest-700/80">
-              Ten distinct sanctuaries across the estate. These three are where guests return to again and again.
+              Discover 10 unique retreats across our estate. These signature stays are beloved for their comfort, privacy, and connection to nature.
             </p>
           </div>
           <Link to="/rooms" className="btn-ghost border border-forest-200">

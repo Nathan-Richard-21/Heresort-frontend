@@ -1,8 +1,8 @@
 const items = [
-  { title: 'Sustainable Living', body: 'Powered by renewable energy and zero-waste initiatives. Every element of your stay is designed with the planet in mind.', icon: 'M12 2L4 22h16L12 2z' },
-  { title: 'Organic Garden', body: 'Wander through our permaculture garden where we grow 70% of the produce served in our sanctuary kitchen.', icon: 'M12 2C8 8 8 14 12 22 16 14 16 8 12 2z' },
-  { title: 'Nature Trails', body: 'Over 15 miles of private, curated trails that lead to hidden waterfalls and panoramic forest vistas.', icon: 'M3 21l6-6 4 4 8-8v6h-2v-2.5l-6 6-4-4-4 4z' },
-  { title: 'Slow Rituals', body: 'Daily guided meditation, sensory tea ceremonies, and sound baths at the heart of the forest.', icon: 'M12 3a9 9 0 100 18 9 9 0 000-18zm0 4v5l3 3' },
+  { title: 'Luxury Accommodation', body: 'Elegant suites thoughtfully designed for comfort, privacy, and breathtaking hilltop views', icon: 'M3 10h18v8h-2v-2H5v2H3v-8zm2 0V8a2 2 0 012-2h4a2 2 0 012 2v2h6' },
+  { title: 'Fine Dining Experience', body: 'Enjoy chef-crafted meals prepared with fresh local ingredients and unforgettable flavors.', icon: 'M12 4a8 8 0 100 16 8 8 0 000-16zm0 4a4 4 0 110 8 4 4 0 010-8z' },
+  { title: 'Scenic Nature Walks', body: 'Explore peaceful walking trails surrounded by natural beauty and panoramic landscapes.', icon: 'M3 20l6-8 4 5 5-9 5 12H3z' },
+  { title: 'Relaxation & Wellness', body: 'Recharge with tranquil spaces designed for rest, reflection, and total relaxation.', icon: 'M12 2C8 8 8 14 12 22 16 14 16 8 12 2z' },
 ];
 
 export default function PhilosophyBlock() {
@@ -14,7 +14,7 @@ export default function PhilosophyBlock() {
             Living in <br /> Harmony
           </h2>
           <p className="mt-4 text-sm text-forest-700/80">
-            Our resort is more than a stay — it's a philosophy. We have curated amenities that connect you back to the rhythm of the earth.
+            Escape into refined comfort where scenic beauty, luxury hospitality, and unforgettable experiences meet.
           </p>
           <a href="#" className="mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-forest-700">
             Discover our philosophy <span aria-hidden>→</span>

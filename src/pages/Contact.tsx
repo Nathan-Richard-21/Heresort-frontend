@@ -22,7 +22,7 @@ export default function Contact() {
       <div className="text-center">
         <h1 className="font-serif text-5xl text-forest-900">Where to Find Us</h1>
         <p className="mt-3 text-sm text-forest-700/80">
-          Deep in the heart of the Emerald Valley, four hours from the nearest city, where the stars are the only streetlights.
+          Nestled in the heart of Roodepoort, our retreat offers convenient access to local dining, shopping, and nature reserves while providing a peaceful escape from the city's bustle.
         </p>
       </div>
 
@@ -39,18 +39,18 @@ export default function Contact() {
         <div className="space-y-5">
           <div className="card p-5">
             <h3 className="font-serif text-lg text-forest-900">Address</h3>
-            <p className="mt-1 text-sm text-forest-700">422 Whispering Pines Road<br />Emerald Valley, EV 9021</p>
+            <p className="mt-1 text-sm text-forest-700">5 Robyn Place, Honey Hill<br />Roodepoort, 1724, Gauteng</p>
           </div>
           <div className="card p-5">
             <h3 className="font-serif text-lg text-forest-900">Getting Here</h3>
             <p className="mt-1 text-sm text-forest-700">
-              The final 12km is a gravel path. We recommend high-clearance vehicles or booking our private shuttle service.
+              Tucked away on Conradie Street in Roodepoort, our retreat offers a peaceful escape just minutes from Ontdekkers Road.
             </p>
           </div>
           <div className="card p-5">
             <h3 className="font-serif text-lg text-forest-900">Surroundings</h3>
             <p className="mt-1 text-sm text-forest-700">
-              Adjoining the Great Bear National Park, offering direct access to 150km of trails.
+               This property is situated in a residential area, surrounded by neighbouring homes.
             </p>
           </div>
         </div>
@@ -60,7 +60,7 @@ export default function Contact() {
         <div>
           <h2 className="font-serif text-3xl text-forest-900">Send us a note</h2>
           <p className="mt-2 text-sm text-forest-700/80">
-            Questions about your stay, special requests, or planning a private retreat — we'll respond within 24 hours.
+            Whether you have questions about your stay, special requests, or are planning a private retreat, we will respond within 24 hours.
           </p>
         </div>
 

@@ -22,18 +22,17 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <span className="pill bg-forest-700 text-cream-50">The Slow Living Escape</span>
+          <span className="pill bg-forest-700 text-cream-50">Honeyhills Excellence Resort</span>
           <h1 className="mt-5 font-serif text-5xl font-bold leading-[1.05] text-forest-900 md:text-6xl lg:text-7xl">
-            Escape to <br /> Nature <span className="italic-accent">on a Budget</span>
+            Elevated <br /> Comfort <span className="italic-accent">Exceptional Stay</span>
           </h1>
           <p className="mt-6 max-w-md text-base text-forest-800/80">
-            Experience the raw beauty of the forest floor without compromising on modern comforts. A boutique retreat
-            designed for clarity, rest, and reconnection.
+            Set on a scenic mountain overlooking Sandton and Randburg, Honeyhills Excellence Resort offers a peaceful luxury escape with 10 en-suite bedrooms, each featuring a balcony and beautiful views.
           </p>
 
           <form
             onSubmit={onSearch}
-            className="mt-8 grid gap-3 rounded-2xl bg-cream-50/90 p-4 shadow-lg ring-1 ring-forest-100 backdrop-blur md:grid-cols-[1fr_1fr_auto_auto]"
+            className="mt-8 grid gap-3 rounded-2xl bg-cream-50/90 p-4 shadow-lg ring-1 ring-forest-100 backdrop-blur md:grid-cols-[1.3fr_1.3fr_1fr_auto] md:-ml-7"
           >
             <label className="block text-left">
               <span className="block text-[11px] font-semibold uppercase tracking-wider text-forest-700">Check-in</span>
@@ -76,9 +75,9 @@ export default function Hero() {
 
           <div className="absolute -bottom-6 left-6 right-6 rounded-2xl bg-cream-50 p-4 shadow-xl ring-1 ring-forest-100 md:left-auto md:-right-4 md:max-w-[260px]">
             <p className="font-serif text-sm italic text-forest-800">
-              "The most intentional sleep I've had in years."
+              "It was very accommodating and the staff was friendly. Accommodating and peaceful"
             </p>
-            <p className="mt-2 text-[11px] uppercase tracking-wider text-forest-600">— Sarah J., Wellness Writer</p>
+            <p className="mt-2 text-[11px] uppercase tracking-wider text-forest-600">— Temana Simon R</p>
           </div>
         </motion.div>
       </div>

@@ -23,9 +23,9 @@ export default function Footer() {
           <div>
             <h4 className="text-sm font-semibold uppercase tracking-wider text-cream-50/80">Visit</h4>
             <ul className="mt-3 space-y-2 text-sm text-cream-200/90">
-              <li>422 Whispering Pines Road</li>
-              <li>Emerald Valley, EV 9021</li>
-              <li>+27 21 123 4567</li>
+              <li>5 Robyn Place, Honey Hill</li>
+              <li>Roodepoort, 1724, Gauteng</li>
+              <li>+27 61 538 2183 / +27 11 568 6155</li>
               <li>stay@heresorts.co.za</li>
             </ul>
           </div>
@@ -39,7 +39,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-12 flex flex-col gap-2 border-t border-forest-700 pt-6 text-xs text-cream-200/70 md:flex-row md:items-center md:justify-between">
-          <p>© {new Date().getFullYear()} HoneyHills Excellence Resorts. Designed for slow living.</p>
+          <p>© { new Date().getFullYear()} HoneyHills Excellence Resorts. Designed for slow living.</p>
           <p>
             Sustainability · Privacy Policy · Terms of Service ·{' '}
             <Link to="/admin/login" className="hover:text-white">Staff sign-in</Link>
