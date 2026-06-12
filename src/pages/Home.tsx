@@ -9,11 +9,11 @@ import CTABanner from '../components/CTABanner';
 import { roomsApi, testimonialsApi } from '../services/api';
 import type { Room, Testimonial } from '../types';
 
-const accolades = [
-  { title: 'Travel + Leisure', sub: 'Top 10 Eco Stays · 2024' },
-  { title: 'Condé Nast', sub: 'Hot List · 2023' },
-  { title: 'B Corp Certified', sub: 'Since 2021' },
-  { title: 'Slow Food Alliance', sub: 'Founding Member' },
+const reviewPlatforms = [
+  { title: '⭐ 3.0', sub: 'LekkeSlaap' },
+  { title: '⭐ 2.6', sub: 'Booking.com' },
+  { title: '⭐ 3.5', sub: 'Airbnb' },
+  { title: '⭐ 2.6', sub: 'PlanetOfHotels' },
 ];
 
 const includedFeatures = [
@@ -40,10 +40,10 @@ export default function Home() {
 
       <section className="border-y border-forest-100 bg-cream-50">
         <div className="container-x flex flex-wrap items-center justify-between gap-6 py-6 text-[11px] uppercase tracking-wider text-forest-600">
-          {accolades.map(a => (
-            <div key={a.title} className="text-center">
-              <p className="font-serif text-base normal-case tracking-normal text-forest-800">{a.title}</p>
-              <p>{a.sub}</p>
+          {reviewPlatforms.map(p => (
+            <div key={p.title} className="text-center">
+              <p className="font-serif text-base normal-case tracking-normal text-forest-800">{p.title}</p>
+              <p>{p.sub}</p>
             </div>
           ))}
         </div>

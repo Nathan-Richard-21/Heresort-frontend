@@ -31,7 +31,7 @@ export default function Contact() {
           <iframe
             title="HoneyHills location"
             className="h-[420px] w-full rounded-xl"
-            src="https://www.openstreetmap.org/export/embed.html?bbox=18.40%2C-33.95%2C18.50%2C-33.85&layer=mapnik"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=27.886667%2C-26.144583%2C27.888667%2C-26.142583&layer=mapnik&marker=-26.143583%2C27.887667"
             loading="lazy"
           />
         </div>
