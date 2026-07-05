@@ -20,7 +20,7 @@ const MOCK_IMAGES: GalleryImage[] = [
   { id: '10', category: 'Exterior', image_url: '/img/IMG_0026.jpg' },
   { id: '11', category: 'Exterior', image_url: '/img/IMG_0028.jpg' },
 
-  //  Lounge
+  // Lounge
   { id: '12', category: 'Lounge', image_url: '/img/IMG_0240.jpg' },
   { id: '13', category: 'Lounge', image_url: '/img/IMG_0241.jpg' },
   { id: '14', category: 'Lounge', image_url: '/img/IMG_0243.jpg' },
@@ -35,7 +35,7 @@ const MOCK_IMAGES: GalleryImage[] = [
   { id: '21', category: 'Rooms', image_url: '/img/IMG_0210.jpg' },
   { id: '22', category: 'Rooms', image_url: '/img/IMG_0212.jpg' },
   { id: '23', category: 'Rooms', image_url: '/img/IMG_0216.jpg' },
-  { id: '24', category: 'Rooms', image_url: '/img/IMG_0218%202.jpg' }, // URL-encoded space
+  { id: '24', category: 'Rooms', image_url: '/img/IMG_0218%202.jpg' },
   { id: '25', category: 'Rooms', image_url: '/img/IMG_0218.jpg' },
   { id: '26', category: 'Rooms', image_url: '/img/IMG_0219.jpg' },
   { id: '27', category: 'Rooms', image_url: '/img/IMG_0224.jpg' },
@@ -58,7 +58,6 @@ const MOCK_IMAGES: GalleryImage[] = [
 
 const galleryApi = {
   list: async (): Promise<GalleryImage[]> => {
-    // Simulating a fast network request
     return new Promise((resolve) => setTimeout(() => resolve(MOCK_IMAGES), 300));
   }
 };
@@ -79,7 +78,6 @@ export default function Gallery() {
   const categories = useMemo(() => ['All', ...Array.from(new Set(images.map(i => i.category)))], [images]);
   const filtered = filter === 'All' ? images : images.filter(i => i.category === filter);
 
-  // fallback function to handle mixed .jpg, .jpeg, and .JPG extensions
   const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
     const img = e.currentTarget;
     if (img.src.endsWith('.jpg')) {
@@ -94,14 +92,21 @@ export default function Gallery() {
   return (
     <div>
       <section className="container-x pt-12 pb-8">
+        {/* Eyebrow location tag — grounds the gallery in the real place */}
+        <p className="text-[11px] uppercase tracking-widest text-forest-500 mb-3">
+          Honey Hill · Roodepoort · Gauteng
+        </p>
         <h1 className="font-serif text-5xl text-forest-900">
-          Captured Moments of <span className="italic-accent">Stillness</span>
+          The View from <span className="italic-accent">Honey Hill</span>
         </h1>
         <p className="mt-4 max-w-xl text-sm text-forest-700/80">
-          Step into our sanctuary. Explore the organic textures, sun-dappled pathways, and curated spaces designed for intentional living.
+          Browse the rooms, pool terrace, lounge, and outdoor spaces of our mountaintop lodge — 
+          perched above Johannesburg with sweeping views across Sandton and Randburg. 
+          Every photo was taken on the grounds of Honeyhills Excellence Resort.
         </p>
 
-        <div className="mt-6 flex flex-wrap gap-2">
+        {/* Filter bar — added photo count on the right as a subtle detail */}
+        <div className="mt-6 flex flex-wrap gap-2 items-center">
           {categories.map(c => (
             <button
               key={c}
@@ -115,6 +120,11 @@ export default function Gallery() {
               {c}
             </button>
           ))}
+          {images.length > 0 && (
+            <span className="ml-auto text-xs text-forest-400 hidden sm:block">
+              {filtered.length} {filtered.length === 1 ? 'photo' : 'photos'}
+            </span>
+          )}
         </div>
       </section>
 
@@ -128,7 +138,7 @@ export default function Gallery() {
             >
               <img 
                 src={img.image_url} 
-                alt={`Accommodation visual: ${img.category}`} 
+                alt={`${img.category} — Honeyhills Excellence Resort, Honey Hill, Roodepoort`}
                 loading="lazy"
                 onError={handleImageError}
                 className="w-full transition duration-700 group-hover:scale-110 object-cover" 
@@ -150,15 +160,19 @@ export default function Gallery() {
 
       {lightbox && (
         <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-forest-950/80 p-6"
+          className="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-forest-950/90 p-6 gap-4"
           onClick={() => setLightbox(null)}
         >
           <img 
             src={lightbox} 
-            alt="Expanded view" 
+            alt="Expanded view — Honeyhills Excellence Resort"
             onError={handleImageError}
-            className="max-h-[85vh] max-w-[90vw] rounded-xl shadow-2xl" 
+            className="max-h-[82vh] max-w-[90vw] rounded-xl shadow-2xl" 
           />
+          {/* Caption in lightbox — uses existing image data, no new state */}
+          <p className="text-[11px] uppercase tracking-widest text-cream-50/50 select-none">
+            {images.find(i => i.image_url === lightbox)?.category} · Honeyhills Excellence Resort
+          </p>
         </div>
       )}
     </div>
