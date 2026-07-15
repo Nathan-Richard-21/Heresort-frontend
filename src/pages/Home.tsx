@@ -9,12 +9,6 @@ import CTABanner from '../components/CTABanner';
 import { roomsApi, testimonialsApi } from '../services/api';
 import type { Room, Testimonial } from '../types';
 
-const reviewPlatforms = [
-  { title: '⭐ 3.0', sub: 'LekkeSlaap' },
-  { title: '⭐ 2.6', sub: 'Booking.com' },
-  { title: '⭐ 3.5', sub: 'Airbnb' },
-  { title: '⭐ 2.6', sub: 'PlanetOfHotels' },
-];
 
 const includedFeatures = [
   { label: 'Locally-sourced breakfast', icon: 'M8 2v2H5a2 2 0 00-2 2v4a4 4 0 004 4v8h2V2H8zm8 0v12a4 4 0 01-4 4v4h2v-4a4 4 0 004-4V2h-2z' },
@@ -37,18 +31,6 @@ export default function Home() {
   return (
     <div>
       <Hero />
-
-      <section className="border-y border-forest-100 bg-cream-50">
-        <div className="container-x flex flex-wrap items-center justify-between gap-6 py-6 text-[11px] uppercase tracking-wider text-forest-600">
-          {reviewPlatforms.map(p => (
-            <div key={p.title} className="text-center">
-              <p className="font-serif text-base normal-case tracking-normal text-forest-800">{p.title}</p>
-              <p>{p.sub}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
       <section className="container-x py-20">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
